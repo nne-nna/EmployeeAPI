@@ -26,14 +26,14 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     private EmployeeResponse mapToResponse(Employee employee){
         return EmployeeResponse.builder()
-                .id(employee.getId())
                 .firstName(employee.getFirstName())
                 .lastName(employee.getLastName())
-                .email(employee.getEmail())
                 .department(employee.getDepartment())
-                .position(employee.getPosition())
-                .salary(employee.getSalary())
-                .dateHired(LocalDate.from(employee.getDateHired()))
+//               .id(employee.getId())
+//                .email(employee.getEmail())
+//                .position(employee.getPosition())
+//                .salary(employee.getSalary())
+//                .dateHired(LocalDate.from(employee.getDateHired()))
                 .build();
     }
 

@@ -1,5 +1,6 @@
 package com.cwg.employeemanagementapi.controller;
 
+import com.cwg.employeemanagementapi.payload.ApiResponse;
 import com.cwg.employeemanagementapi.payload.EmployeeRequest;
 import com.cwg.employeemanagementapi.payload.EmployeeResponse;
 import com.cwg.employeemanagementapi.service.EmployeeService;
@@ -19,32 +20,49 @@ public class EmployeeController {
     private final EmployeeService employeeService;
 
     @PostMapping
-    public ResponseEntity<EmployeeResponse> createEmployee(@Valid @RequestBody EmployeeRequest request){
+    public ResponseEntity<ApiResponse<EmployeeResponse>> createEmployee(@Valid @RequestBody EmployeeRequest request) {
         EmployeeResponse response = employeeService.createEmployeee(request);
-        return new ResponseEntity<>(response, HttpStatus.CREATED);
+        ApiResponse<EmployeeResponse> body = ApiResponse.of(
+                HttpStatus.CREATED.value(), "Employee created successfully", response);
+        return new ResponseEntity<>(body, HttpStatus.CREATED);
     }
 
     @GetMapping
-    public ResponseEntity<List<EmployeeResponse>> getAllEmployees(){
-        return ResponseEntity.ok(employeeService.getAllEmployees());
+    public ResponseEntity<ApiResponse<List<EmployeeResponse>>> getAllEmployees() {
+        List<EmployeeResponse> employees = employeeService.getAllEmployees();
+        ApiResponse<List<EmployeeResponse>> body = ApiResponse.of(
+                HttpStatus.OK.value(), "Employees retrieved successfully", employees);
+        return ResponseEntity.ok(body);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<EmployeeResponse> getEmployeeById(@PathVariable Long id){
-        return ResponseEntity.ok(employeeService.getEmployeeById(id));
+    public ResponseEntity<ApiResponse<EmployeeResponse>> getEmployeeById(@PathVariable Long id){
+        EmployeeResponse response = employeeService.getEmployeeById(id);
+        ApiResponse<EmployeeResponse> body = ApiResponse.of(
+          HttpStatus.OK.value(), "Employee retrieved successfully", response
+        );
+
+        return ResponseEntity.ok(body);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<EmployeeResponse> updateEmployee(
+    public ResponseEntity<ApiResponse<EmployeeResponse>> updateEmployee(
             @PathVariable Long id,
             @Valid @RequestBody EmployeeRequest request)
     {
-        return ResponseEntity.ok(employeeService.updateEmployee(id, request));
+        EmployeeResponse response = employeeService.updateEmployee(id, request);
+        ApiResponse<EmployeeResponse> body = ApiResponse.of(
+                HttpStatus.OK.value(), "Employee updated successfully", response
+        );
+        return ResponseEntity.ok(body);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteEmployee(@PathVariable Long id){
+    public ResponseEntity<ApiResponse<Void>> deleteEmployee(@PathVariable Long id){
         employeeService.deleteEmployee(id);
-        return ResponseEntity.noContent().build();
+        ApiResponse<Void> body = ApiResponse.of(
+                HttpStatus.OK.value(), "Employee deleted successfully", null
+        );
+        return ResponseEntity.ok(body);
     }
 }
